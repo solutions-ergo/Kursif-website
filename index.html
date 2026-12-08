@@ -68,6 +68,11 @@
   .propre p { margin: 0; font-size: 16px; color: var(--ink); }
   .propre .retenir { margin-top: 12px; background: #eef4ff; border-left: 4px solid var(--blue); border-radius: 8px; padding: 8px 12px; font-size: 15px; font-weight: 700; }
   .propre .trou { display: inline-block; margin-top: 10px; background: #fff4d6; color: #6b4a00; border-radius: 8px; padding: 4px 10px; font-size: 14px; font-weight: 800; }
+  .capture { margin: 0; }
+  .capture img { width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: 0 14px 36px rgba(0,24,87,.14); border: 1px solid var(--line); background: #fff; }
+  .capture figcaption { font-size: 14px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; }
+  .etiq-avant { color: #a0741a; } .etiq-apres { color: var(--blue); }
+  .avant-apres { grid-template-columns: 0.8fr auto 1.2fr !important; align-items: center; }
   .fleche { font-size: 34px; text-align: center; }
   .fleche small { display: block; font-size: 14px; font-weight: 800; color: var(--soft); }
 
@@ -131,7 +136,7 @@
   @media (max-width: 860px) {
     section { padding: 56px 0; }
     .temps, .outils, .tarifs, .genie { grid-template-columns: 1fr; }
-    .avant-apres { grid-template-columns: 1fr; }
+    .avant-apres { grid-template-columns: 1fr !important; }
     .fleche { transform: rotate(90deg); }
     .fleche small { transform: rotate(-90deg); }
     .genie h2, .genie .chapeau { text-align: center; }
@@ -169,26 +174,16 @@
       <div><div class="emoji">📚</div><h3>Pour réviser</h3><p>Fiche, quiz, flashcards, texte à trous…<br>faits à partir de <b>ton</b> cours.</p></div>
     </div>
 
-    <div class="avant-apres" aria-label="Exemple : des notes de classe, puis le même cours mis au propre">
-      <div class="feuille brouillon">
-        <div class="etiq">Tes notes en classe</div>
-        <p>la photosintèse</p>
-        <p>les plante fabrique leur nouriture avec la lumiere du soleil</p>
-        <p>il faut : eau + co2 + lumiere</p>
-        <p>ça done du sucre et de l'oxigene</p>
-        <p class="rate">… j'ai raté la suite</p>
-      </div>
+    <div class="avant-apres" aria-label="Une vraie page de cahier, puis le même cours mis au propre par Kursif">
+      <figure class="capture">
+        <figcaption class="etiq-avant">Avant : une vraie page de cahier</figcaption>
+        <img src="assets/avant-cahier.jpg" alt="Page de cahier manuscrite : chapitre 1, Notre environnement, difficile à relire" loading="lazy" width="760" height="973">
+      </figure>
       <div class="fleche">🧞‍♂️<small>un geste</small></div>
-      <div class="feuille propre">
-        <div class="etiq">Ton cours propre</div>
-        <h4>La photosynthèse</h4>
-        <h5>Définition</h5>
-        <p>Les plantes fabriquent leur nourriture grâce à la <b>lumière du soleil</b>.</p>
-        <h5>Ce qu'il faut</h5>
-        <p>De l'eau, du CO₂ et de la lumière.</p>
-        <div class="retenir">À retenir : la plante produit du sucre et de l'oxygène.</div>
-        <span class="trou">À compléter : la suite du cours</span>
-      </div>
+      <figure class="capture">
+        <figcaption class="etiq-apres">Après : le cours propre dans Kursif</figcaption>
+        <img src="assets/apres-cours.jpg" alt="Le même cours dans Kursif : titres, activités, « À retenir » et liste claire" loading="lazy" width="1100" height="725">
+      </figure>
     </div>
   </div>
 </section>
