@@ -91,6 +91,9 @@
   .famille ul { margin: 0; padding: 0; list-style: none; }
   .famille li { padding: 6px 0 6px 22px; position: relative; color: var(--ink); font-size: 17px; }
   .famille li::before { content: "•"; position: absolute; left: 4px; color: var(--blue); font-weight: 900; }
+  .perso-temps { width: 64px; height: 64px; object-fit: contain; }
+  .fleche img { width: 84px; height: 84px; object-fit: contain; display: block; margin: 0 auto; }
+  .perso-genie { width: 120px; height: 120px; object-fit: contain; display: block; margin: 0 0 8px auto; }
   /* Génie */
   .genie { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
   .genie h2, .genie .chapeau { text-align: left; }
@@ -176,7 +179,7 @@
     <p class="chapeau">Trois temps. Rien de compliqué.</p>
     <div class="temps">
       <div><div class="emoji">✍️</div><h3>En classe</h3><p>Prends tes notes comme tu peux, même avec des fautes.<br>Même sans internet.</p></div>
-      <div><div class="emoji">🧞‍♂️</div><h3>Le soir</h3><p>Un geste, et tes notes deviennent un cours propre, complet et rangé.</p></div>
+      <div><img class="perso-temps" src="https://app.kursif.app/perso/montre.webp" alt="" width="64" height="64"><h3>Le soir</h3><p>Un geste, et tes notes deviennent un cours propre, complet et rangé.</p></div>
       <div><div class="emoji">📚</div><h3>Pour réviser</h3><p>Fiche, quiz, flashcards, texte à trous…<br>faits à partir de <b>ton</b> cours.</p></div>
     </div>
 
@@ -185,7 +188,7 @@
         <figcaption class="etiq-avant">Avant : une vraie page de cahier</figcaption>
         <img src="assets/avant-cahier.jpg" alt="Page de cahier manuscrite : chapitre 1, Notre environnement, difficile à relire" loading="lazy" width="760" height="973">
       </figure>
-      <div class="fleche">🧞‍♂️<small>un geste</small></div>
+      <div class="fleche"><img src="https://app.kursif.app/perso/valide.webp" alt="" width="84" height="84"><small>un geste</small></div>
       <figure class="capture">
         <figcaption class="etiq-apres">Après : le cours propre dans Kursif</figcaption>
         <img src="assets/apres-cours.jpg" alt="Le même cours dans Kursif : titres, activités, « À retenir » et liste claire" loading="lazy" width="1100" height="725">
@@ -248,7 +251,7 @@
 <section>
   <div class="large genie">
     <div>
-      <h2>Le génie</h2>
+      <h2>Demande à Kursif</h2>
       <p class="chapeau">Il t'aide à comprendre.<br>Il ne fait jamais l'exercice à ta place.</p>
       <ul class="points">
         <li>📷 Une photo de la consigne ou de la page du manuel</li>
@@ -257,8 +260,9 @@
       </ul>
     </div>
     <div>
+      <img class="perso-genie" src="https://app.kursif.app/perso/explique.webp" alt="" width="120" height="120">
       <div class="bulle">« Je ne comprends pas la consigne. »</div>
-      <div class="bulle reponse"><b>🧞‍♂️ Le génie</b>On te demande de prouver ta réponse avec une phrase du texte. Cherche d'abord le passage qui en parle.</div>
+      <div class="bulle reponse"><b>Kursif</b>On te demande de prouver ta réponse avec une phrase du texte. Cherche d'abord le passage qui en parle.</div>
     </div>
   </div>
 </section>
@@ -297,7 +301,7 @@
         <ul>
           <li>Le classeur, sans limite</li>
           <li>Lecture audio et affichage adapté</li>
-          <li>Le génie, 3 fois par mois</li>
+          <li>3 feuilles mises au propre par mois</li>
         </ul>
       </div>
       <div class="tarif abo">
@@ -306,7 +310,7 @@
         <p style="margin:0;color:var(--soft);font-weight:700">ou 59 € par an</p>
         <ul>
           <li>Tes notes mises au propre chaque soir</li>
-          <li>Le génie quand tu en as besoin</li>
+          <li>Kursif t'explique quand tu en as besoin</li>
           <li>Les kits de révision pour chaque cours</li>
           <li>Récupérer tous tes cours</li>
         </ul>
@@ -321,7 +325,7 @@
     <h2>Questions rapides</h2>
     <p class="chapeau"></p>
     <details><summary>Faut-il installer quelque chose ?</summary><p>Non. Kursif s'ouvre dans ton navigateur, à l'adresse app.kursif.app.<br>Tu peux aussi l'installer en un clic : son icône va sur ton bureau.</p></details>
-    <details><summary>Ça marche sans internet ?</summary><p>Oui pour le classeur : en classe, tu écris même sans wifi.<br>Le génie, lui, a besoin d'internet. Le soir, à la maison, c'est parfait.</p></details>
+    <details><summary>Ça marche sans internet ?</summary><p>Oui pour le classeur : en classe, tu écris même sans wifi.<br>Kursif, lui, a besoin d'internet pour t'expliquer et mettre au propre. Le soir, à la maison, c'est parfait.</p></details>
     <details><summary>Et sur téléphone ?</summary><p>Sur téléphone, tu révises, tu écoutes tes cours et tu notes tes devoirs.<br>Pour écrire en classe, il faut un ordinateur ou une tablette.</p></details>
     <details><summary>À partir de quel âge ?</summary><p>Du CP aux études supérieures.<br>Avant 15 ans, un parent valide le compte par email.</p></details>
     <details><summary>Que deviennent mes données ?</summary><p>Elles sont hébergées dans l'Union européenne.<br>Elles ne servent jamais à de la publicité. Tes cours restent à toi.<br><a href="https://app.kursif.app/confidentialite">Tout lire sur la confidentialité</a></p></details>
