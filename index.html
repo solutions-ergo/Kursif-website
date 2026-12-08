@@ -3,63 +3,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kursif — Lire. Comprendre. Écrire. Apprendre.</title>
-<meta name="description" content="Kursif, le classeur numérique qui aide les élèves DYS, en classe et à la maison. Le nouveau site arrive bientôt : l'application est déjà disponible.">
+<title>Kursif — Ton classeur numérique, pensé pour les DYS</title>
+<meta name="description" content="En classe, tu écris. À la maison, tu apprends. Kursif transforme tes notes en cours propres et rangés, et t'aide à réviser. Pensé pour les élèves et étudiants DYS, du CP aux études supérieures.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kursif.app">
-<meta property="og:title" content="Kursif — Lire. Comprendre. Écrire. Apprendre.">
-<meta property="og:description" content="Le classeur numérique qui aide les élèves DYS, en classe et à la maison.">
+<meta property="og:title" content="Kursif — Ton classeur numérique, pensé pour les DYS">
+<meta property="og:description" content="En classe, tu écris. À la maison, tu apprends.">
 <meta property="og:image" content="https://kursif.app/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="https://app.kursif.app/icone-32.png">
+<link rel="apple-touch-icon" href="https://app.kursif.app/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#001857; --blue:#225EFA; --sky:#4FB9FD; --ink-soft:#4A5170; --paper:#F4F7FF; --line:#E2E5F0; }
+  :root { --navy:#001857; --nuit:#021541; --blue:#225EFA; --sky:#4FB9FD; --ink:#2B3352; --soft:#5A6283; --paper:#F4F7FF; --line:#E2E5F0; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
-  body {
-    font-family: Nunito, system-ui, sans-serif; color: var(--navy);
-    background: radial-gradient(1200px 600px at 50% -10%, #e3ecff 0%, var(--paper) 55%);
-    min-height: 100vh; display: flex; flex-direction: column;
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--navy); background: #fff; font-size: 18px; line-height: 1.55; }
+  a { color: var(--blue); }
+  .large { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; font-weight: 900; text-align: center; }
+  .chapeau { text-align: center; color: var(--soft); font-weight: 700; margin: 0 0 40px; }
+
+  /* Haut de page */
+  .haut { background: linear-gradient(160deg, var(--nuit) 0%, var(--navy) 55%, #0b2f8a 100%); color: #fff; text-align: center; padding: 28px 0 88px; position: relative; overflow: hidden; }
+  .haut::after { content: ""; position: absolute; width: 700px; height: 700px; right: -260px; top: -300px; background: radial-gradient(circle, rgba(79,185,253,.22), transparent 65%); pointer-events: none; }
+  .barre { display: flex; justify-content: space-between; align-items: center; }
+  .marque { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-family: Chewy, cursive; font-size: 30px; }
+  .logo-kursif { background: url(data:image/png;base64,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) center / contain no-repeat; }
+  .marque .logo-kursif { width: 44px; height: 38px; }
+  .lien-haut { color: #fff; text-decoration: none; font-weight: 800; border: 2px solid rgba(255,255,255,.35); padding: 8px 18px; border-radius: 999px; font-size: 16px; }
+  .lien-haut:hover { background: rgba(255,255,255,.1); }
+  .haut .logo { width: 120px; height: 104px; margin: 56px auto 6px; }
+  .nom { font-family: Chewy, cursive; font-size: clamp(64px, 11vw, 104px); line-height: 1; margin: 0; letter-spacing: .5px; }
+  .promesse { font-size: clamp(22px, 3.4vw, 30px); font-weight: 900; margin: 18px 0 6px; }
+  .promesse-2 { font-size: clamp(19px, 2.6vw, 23px); font-weight: 700; margin: 0; color: #cfe0ff; }
+  .promesse-2 span { color: var(--sky); }
+  .offre { display: inline-block; margin: 34px 0 0; background: #fff4d6; color: #6b4a00; border-radius: 999px; padding: 9px 20px; font-weight: 900; font-size: 17px; }
+  .bouton { display: inline-flex; align-items: center; gap: 10px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 900; font-size: 21px; padding: 17px 34px; border-radius: 999px; box-shadow: 0 12px 30px rgba(34,94,250,.35); transition: transform .15s, box-shadow .15s; }
+  .bouton:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(34,94,250,.42); }
+  .haut .bouton { margin-top: 22px; background: #fff; color: var(--blue); box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  .note { margin: 14px 0 0; font-size: 15px; opacity: .85; }
+
+  /* 3 temps */
+  .temps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .temps div { background: var(--paper); border-radius: 22px; padding: 26px 24px; }
+  .temps .emoji { font-size: 40px; line-height: 1; }
+  .temps h3 { margin: 12px 0 6px; font-size: 22px; font-weight: 900; }
+  .temps p { margin: 0; color: var(--ink); }
+
+  /* Avant / après */
+  .avant-apres { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; margin-top: 44px; }
+  .feuille { border-radius: 18px; padding: 22px 24px; min-height: 300px; box-shadow: 0 14px 36px rgba(0,24,87,.10); }
+  .feuille .etiq { font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+  .brouillon { background: #fffdf6 repeating-linear-gradient(transparent 0 31px, #e6ecf8 31px 32px); border: 1px solid #efe6c8; color: #3a3f55; font-size: 17px; line-height: 32px; }
+  .brouillon .etiq { color: #a0741a; }
+  .brouillon p { margin: 0; }
+  .brouillon .rate { color: #c2410c; font-weight: 800; font-size: 15px; }
+  .propre { background: #fff; border: 2px solid #d9e4ff; }
+  .propre .etiq { color: var(--blue); }
+  .propre h4 { margin: 0 0 8px; font-size: 22px; font-weight: 900; }
+  .propre h5 { margin: 12px 0 4px; font-size: 16px; color: var(--blue); font-weight: 900; }
+  .propre p { margin: 0; font-size: 16px; color: var(--ink); }
+  .propre .retenir { margin-top: 12px; background: #eef4ff; border-left: 4px solid var(--blue); border-radius: 8px; padding: 8px 12px; font-size: 15px; font-weight: 700; }
+  .propre .trou { display: inline-block; margin-top: 10px; background: #fff4d6; color: #6b4a00; border-radius: 8px; padding: 4px 10px; font-size: 14px; font-weight: 800; }
+  .fleche { font-size: 34px; text-align: center; }
+  .fleche small { display: block; font-size: 14px; font-weight: 800; color: var(--soft); }
+
+  /* DYS */
+  .fond-doux { background: var(--paper); }
+  .outils { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .outil { background: #fff; border-radius: 18px; padding: 20px 22px; display: flex; gap: 14px; align-items: center; font-weight: 800; font-size: 19px; box-shadow: 0 4px 14px rgba(0,24,87,.05); }
+  .outil span { font-size: 30px; }
+  .couleur-demo { margin: 28px auto 0; max-width: 620px; background: #fff; border-radius: 18px; padding: 18px 22px; font-size: 22px; font-weight: 700; text-align: center; letter-spacing: .02em; }
+  .s1 { color: #225EFA; font-style: normal; } .s2 { color: #e11d48; font-style: normal; }
+  .outil b { font-weight: 800; }
+
+  /* Génie */
+  .genie { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .genie h2, .genie .chapeau { text-align: left; }
+  .bulle { background: var(--paper); border-radius: 22px 22px 22px 6px; padding: 18px 22px; font-weight: 800; font-size: 19px; max-width: 360px; }
+  .bulle.reponse { background: linear-gradient(150deg, #2d6bff, #1a4fd8); color: #fff; border-radius: 22px 22px 6px 22px; margin: 14px 0 0 auto; font-weight: 700; font-size: 17px; max-width: 420px; }
+  .bulle.reponse b { display: block; font-size: 15px; opacity: .85; margin-bottom: 4px; }
+  .points { list-style: none; padding: 0; margin: 18px 0 0; }
+  .points li { padding: 6px 0; font-weight: 700; }
+
+  /* Absent */
+  .absent { background: linear-gradient(160deg, #f1ecff, #eef4ff); border-radius: 28px; padding: 44px 32px; text-align: center; }
+  .absent p { margin: 6px 0; font-size: 20px; font-weight: 700; color: var(--ink); }
+
+  /* Ergo */
+  .ergo { text-align: center; max-width: 720px; margin: 0 auto; }
+  .ergo p { font-size: 20px; margin: 6px 0; color: var(--ink); font-weight: 600; }
+  .confiance { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+  .confiance span { background: var(--paper); border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 16px; }
+
+  /* Tarifs */
+  .tarifs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 820px; margin: 0 auto; }
+  .tarif { border: 2px solid var(--line); border-radius: 24px; padding: 28px; }
+  .tarif.abo { border-color: var(--blue); box-shadow: 0 14px 36px rgba(34,94,250,.14); }
+  .tarif h3 { margin: 0; font-size: 22px; font-weight: 900; }
+  .prix { font-size: 40px; font-weight: 900; margin: 6px 0 0; }
+  .prix small { font-size: 17px; color: var(--soft); font-weight: 700; }
+  .tarif ul { padding: 0; list-style: none; margin: 16px 0 0; }
+  .tarif li { padding: 5px 0 5px 28px; position: relative; color: var(--ink); font-weight: 600; }
+  .tarif li::before { content: "✓"; position: absolute; left: 0; color: var(--blue); font-weight: 900; }
+  .offre-bas { text-align: center; margin-top: 26px; }
+  .offre-bas .offre { margin: 0; }
+
+  /* FAQ */
+  .faq { max-width: 760px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); padding: 18px 4px; }
+  summary { cursor: pointer; font-weight: 900; font-size: 20px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--blue); font-size: 26px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 10px 0 0; color: var(--ink); }
+
+  /* Fin */
+  .fin { background: linear-gradient(160deg, var(--nuit), var(--navy) 60%, #0b2f8a); color: #fff; text-align: center; }
+  .fin h2 { color: #fff; }
+  .fin .bouton { margin-top: 18px; background: #fff; color: var(--blue); }
+  footer { padding: 24px; text-align: center; font-size: 15px; color: var(--soft); }
+  footer a { color: var(--soft); margin: 0 8px; }
+
+  @media (max-width: 860px) {
+    section { padding: 56px 0; }
+    .temps, .outils, .tarifs, .genie { grid-template-columns: 1fr; }
+    .avant-apres { grid-template-columns: 1fr; }
+    .fleche { transform: rotate(90deg); }
+    .fleche small { transform: rotate(-90deg); }
+    .genie h2, .genie .chapeau { text-align: center; }
+    .lien-haut { display: none; }
+    .offre { font-size: 15px; padding: 8px 16px; }
+    .temps div { padding: 22px 20px; }
   }
-  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 24px; }
-  .logo { width: 132px; height: auto; margin-bottom: 8px; }
-  .nom { font-family: Chewy, cursive; font-size: clamp(56px, 9vw, 88px); line-height: 1; margin: 0; letter-spacing: .5px; }
-  .devise { font-size: clamp(20px, 3vw, 26px); font-weight: 800; margin: 14px 0 0; }
-  .devise span { color: var(--blue); }
-  .travaux { margin: 28px 0 0; font-size: 18px; line-height: 1.6; color: var(--ink-soft); font-weight: 600; }
-  .bouton {
-    display: inline-flex; align-items: center; gap: 10px; margin-top: 28px;
-    background: var(--blue); color: #fff; text-decoration: none; font-weight: 900; font-size: 20px;
-    padding: 16px 30px; border-radius: 999px; box-shadow: 0 10px 28px rgba(34, 94, 250, .28);
-    transition: transform .15s, box-shadow .15s;
-  }
-  .bouton:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(34, 94, 250, .34); }
-  .offre { display: inline-block; margin: 26px 0 0; background: #fff4d6; color: #6b4a00; border: 1.5px solid #f3d27a; border-radius: 999px; padding: 8px 18px; font-weight: 800; font-size: 17px; }
-  .note { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
-  footer { padding: 20px; text-align: center; font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--line); }
-  footer a { color: var(--ink-soft); margin: 0 8px; }
 </style>
 </head>
 <body>
-  <main>
-    <img class="logo" src="https://app.kursif.app/logo-couleur.png" alt="">
+
+<header class="haut">
+  <div class="large">
+    <div class="barre">
+      <a class="marque" href="/"><span class="logo-kursif" aria-hidden="true"></span>Kursif</a>
+      <a class="lien-haut" href="https://app.kursif.app">Se connecter</a>
+    </div>
+    <div class="logo logo-kursif" aria-hidden="true"></div>
     <h1 class="nom">Kursif</h1>
-    <p class="devise">Lire. Comprendre. <span>Écrire. Apprendre.</span></p>
-    <p class="travaux">
-      Le nouveau site arrive bientôt.<br>
-      L'application, elle, est déjà là.
-    </p>
-    <p class="offre">🎁 Kursif complet offert jusqu'au 31 janvier</p>
+    <p class="promesse">Ton classeur numérique, pensé pour les DYS.</p>
+    <p class="promesse-2">En classe, tu écris. <span>À la maison, tu apprends.</span></p>
+    <p class="offre">🎁 Kursif complet offert jusqu'au 31 janvier</p><br>
     <a class="bouton" href="https://app.kursif.app">Ouvrir Kursif →</a>
     <p class="note">Version gratuite, sans carte bancaire.<br>Sur ordinateur et tablette.</p>
-  </main>
-  <footer>
-    <a href="mentions-legales.html">Mentions légales</a>·
-    <a href="confidentialite.html">Confidentialité</a>·
-    <a href="cgu-cgv.html">CGU</a>·
-    <a href="mailto:support@kursif.app">Contact</a>
-  </footer>
+  </div>
+</header>
+
+<section>
+  <div class="large">
+    <h2>Comment ça marche</h2>
+    <p class="chapeau">Trois temps. Rien de compliqué.</p>
+    <div class="temps">
+      <div><div class="emoji">✍️</div><h3>En classe</h3><p>Prends tes notes comme tu peux, même avec des fautes.<br>Même sans internet.</p></div>
+      <div><div class="emoji">🧞‍♂️</div><h3>Le soir</h3><p>Un geste, et tes notes deviennent un cours propre, complet et rangé.</p></div>
+      <div><div class="emoji">📚</div><h3>Pour réviser</h3><p>Fiche, quiz, flashcards, texte à trous…<br>faits à partir de <b>ton</b> cours.</p></div>
+    </div>
+
+    <div class="avant-apres" aria-label="Exemple : des notes de classe, puis le même cours mis au propre">
+      <div class="feuille brouillon">
+        <div class="etiq">Tes notes en classe</div>
+        <p>la photosintèse</p>
+        <p>les plante fabrique leur nouriture avec la lumiere du soleil</p>
+        <p>il faut : eau + co2 + lumiere</p>
+        <p>ça done du sucre et de l'oxigene</p>
+        <p class="rate">… j'ai raté la suite</p>
+      </div>
+      <div class="fleche">🧞‍♂️<small>un geste</small></div>
+      <div class="feuille propre">
+        <div class="etiq">Ton cours propre</div>
+        <h4>La photosynthèse</h4>
+        <h5>Définition</h5>
+        <p>Les plantes fabriquent leur nourriture grâce à la <b>lumière du soleil</b>.</p>
+        <h5>Ce qu'il faut</h5>
+        <p>De l'eau, du CO₂ et de la lumière.</p>
+        <div class="retenir">À retenir : la plante produit du sucre et de l'oxygène.</div>
+        <span class="trou">À compléter : la suite du cours</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fond-doux">
+  <div class="large">
+    <h2>Pensé pour les DYS</h2>
+    <p class="chapeau">Tout se règle. Rien n'est imposé.</p>
+    <div class="outils">
+      <div class="outil"><span>👂</span>Écoute tes cours</div>
+      <div class="outil"><span>🌈</span><b>Lis en <i class="s1">cou</i><i class="s2">leur</i></b></div>
+      <div class="outil"><span>👀</span>Lettres, espaces, fond : règle tout</div>
+      <div class="outil"><span>⌨️</span>Prédiction de mots</div>
+      <div class="outil"><span>🎙️</span>Dictée vocale</div>
+      <div class="outil"><span>🖐️</span>Clavier en couleurs</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="large genie">
+    <div>
+      <h2>Le génie</h2>
+      <p class="chapeau">Il t'aide à comprendre.<br>Il ne fait jamais l'exercice à ta place.</p>
+      <ul class="points">
+        <li>📷 Une photo de la consigne ou de la page du manuel</li>
+        <li>🗣️ Ou dis-lui ce qui te bloque</li>
+        <li>🪜 Il t'explique, étape par étape</li>
+      </ul>
+    </div>
+    <div>
+      <div class="bulle">« Je ne comprends pas la consigne. »</div>
+      <div class="bulle reponse"><b>🧞‍♂️ Le génie</b>On te demande de prouver ta réponse avec une phrase du texte. Cherche d'abord le passage qui en parle.</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: 0;">
+  <div class="large">
+    <div class="absent">
+      <h2>Un cours manqué ?<br>Une arrivée en cours d'année ?</h2>
+      <p>Une photo du cahier d'un copain,<br>et le cours est dans ton classeur.</p>
+      <p>Tout un dossier ?<br>Kursif trie et range tout.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fond-doux">
+  <div class="large ergo">
+    <h2>Conçu avec des professionnels de santé</h2>
+    <p>Ergothérapeutes et orthophonistes,<br>à partir de séances avec des élèves DYS.</p>
+    <p>Tes cours restent à toi. Pas de publicité.</p>
+    <div class="confiance">
+      <span>🎒 Du CP aux études supérieures</span>
+      <span>👨‍👩‍👧 Un parent valide le compte avant 15 ans</span>
+      <span>🇪🇺 Données hébergées dans l'Union européenne</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="large">
+    <h2>Tarifs</h2>
+    <p class="chapeau">Le classeur est gratuit, pour toujours.</p>
+    <div class="tarifs">
+      <div class="tarif">
+        <h3>Gratuit</h3>
+        <p class="prix">0 €</p>
+        <ul>
+          <li>Le classeur, sans limite</li>
+          <li>Lecture audio et affichage adapté</li>
+          <li>Le génie, 3 fois par mois</li>
+        </ul>
+      </div>
+      <div class="tarif abo">
+        <h3>Abonnement</h3>
+        <p class="prix">6,99 € <small>par mois</small></p>
+        <p style="margin:0;color:var(--soft);font-weight:700">ou 59 € par an</p>
+        <ul>
+          <li>Tes notes mises au propre chaque soir</li>
+          <li>Le génie quand tu en as besoin</li>
+          <li>Les kits de révision pour chaque cours</li>
+          <li>Récupérer tous tes cours</li>
+        </ul>
+      </div>
+    </div>
+    <div class="offre-bas"><span class="offre">🎁 Offert à tous jusqu'au 31 janvier</span></div>
+  </div>
+</section>
+
+<section class="fond-doux">
+  <div class="large faq">
+    <h2>Questions rapides</h2>
+    <p class="chapeau"></p>
+    <details><summary>Faut-il installer quelque chose ?</summary><p>Non. Kursif s'ouvre dans ton navigateur, à l'adresse app.kursif.app.<br>Tu peux aussi l'installer en un clic : son icône va sur ton bureau.</p></details>
+    <details><summary>Ça marche sans internet ?</summary><p>Oui pour le classeur : en classe, tu écris même sans wifi.<br>Le génie, lui, a besoin d'internet. Le soir, à la maison, c'est parfait.</p></details>
+    <details><summary>Et sur téléphone ?</summary><p>Sur téléphone, tu révises, tu écoutes tes cours et tu notes tes devoirs.<br>Pour écrire en classe, il faut un ordinateur ou une tablette.</p></details>
+    <details><summary>À partir de quel âge ?</summary><p>Du CP aux études supérieures.<br>Avant 15 ans, un parent valide le compte par email.</p></details>
+    <details><summary>Que deviennent mes données ?</summary><p>Elles sont hébergées dans l'Union européenne.<br>Elles ne servent jamais à de la publicité. Tes cours restent à toi.<br><a href="https://app.kursif.app/confidentialite">Tout lire sur la confidentialité</a></p></details>
+    <details><summary>Que se passe-t-il le 1er février ?</summary><p>Rien n'est prélevé sans ton accord.<br>Tu gardes la version gratuite et tous tes cours, ou tu t'abonnes.</p></details>
+  </div>
+</section>
+
+<section class="fin">
+  <div class="large">
+    <h2>Prêt à essayer ?</h2>
+    <p style="margin:0;font-weight:700;color:#cfe0ff">Kursif complet est offert jusqu'au 31 janvier.</p>
+    <a class="bouton" href="https://app.kursif.app">Ouvrir Kursif →</a>
+  </div>
+</section>
+
+<footer>
+  <a href="https://app.kursif.app/mentions-legales">Mentions légales</a>·
+  <a href="https://app.kursif.app/confidentialite">Confidentialité</a>·
+  <a href="https://app.kursif.app/cgu-cgv">CGU-CGV</a>·
+  <a href="mailto:contact@kursif.app">Contact</a>
+  <p style="margin:10px 0 0">Kursif · SE Développement</p>
+</footer>
+
 </body>
 </html>
