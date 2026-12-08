@@ -85,6 +85,12 @@
   .s1 { color: #225EFA; font-style: normal; } .s2 { color: #e11d48; font-style: normal; }
   .outil b { font-weight: 800; }
 
+  .familles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .famille { border: 2px solid var(--line); border-radius: 22px; padding: 24px 24px 18px; }
+  .famille h3 { margin: 0 0 10px; font-size: 22px; font-weight: 900; }
+  .famille ul { margin: 0; padding: 0; list-style: none; }
+  .famille li { padding: 6px 0 6px 22px; position: relative; color: var(--ink); font-size: 17px; }
+  .famille li::before { content: "•"; position: absolute; left: 4px; color: var(--blue); font-weight: 900; }
   /* Génie */
   .genie { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
   .genie h2, .genie .chapeau { text-align: left; }
@@ -135,7 +141,7 @@
 
   @media (max-width: 860px) {
     section { padding: 56px 0; }
-    .temps, .outils, .tarifs, .genie { grid-template-columns: 1fr; }
+    .temps, .outils, .tarifs, .genie, .familles { grid-template-columns: 1fr; }
     .avant-apres { grid-template-columns: 1fr !important; }
     .fleche { transform: rotate(90deg); }
     .fleche small { transform: rotate(-90deg); }
@@ -199,6 +205,42 @@
       <div class="outil"><span>⌨️</span>Prédiction de mots</div>
       <div class="outil"><span>🎙️</span>Dictée vocale</div>
       <div class="outil"><span>🖐️</span>Clavier en couleurs</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="large">
+    <h2>Tout dans un seul classeur</h2>
+    <p class="chapeau">Maths, langues, fiches : rien à installer en plus.</p>
+    <div class="familles">
+      <div class="famille">
+        <h3>➗ Les maths</h3>
+        <ul>
+          <li><b>Formules</b> : fractions, racines, puissances, bien écrites</li>
+          <li><b>Opérations posées</b> : Kursif aligne la grille, tu calcules</li>
+          <li><b>Trousse de géométrie</b> : des figures justes, sur quadrillage</li>
+          <li><b>Repère et courbes</b>, calculatrice, tableaux de conversion</li>
+        </ul>
+      </div>
+      <div class="famille">
+        <h3>🌍 Les langues</h3>
+        <ul>
+          <li><b>Anglais, espagnol, allemand, italien</b></li>
+          <li>Prédiction de mots, avec correction d'après le son</li>
+          <li>Syllabes et lettres muettes en couleur</li>
+          <li>Lecture audio avec le bon accent</li>
+        </ul>
+      </div>
+      <div class="famille">
+        <h3>📄 Fiches et documents</h3>
+        <ul>
+          <li><b>Compléter une fiche</b> PDF ou photo, au clavier</li>
+          <li>Cartes mentales, schémas, deux colonnes</li>
+          <li>Ouvrir et enregistrer en <b>Word, LibreOffice, PDF</b></li>
+          <li>Lire un livre numérique, chapitre par chapitre</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
